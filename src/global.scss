@@ -1,0 +1,81 @@
+/* ══════════════════════════════════════════════
+   DASHBOARD LAYOUT — scroll rules
+   Only apply when NOT on an auth page
+   ══════════════════════════════════════════════ */
+body:not(.auth-page) {
+  height: 100% !important;
+  overflow: auto !important;
+}
+
+html {
+  height: 100%;
+}
+
+body:not(.auth-page) .container-scroller {
+  overflow: auto !important;
+  min-height: 100vh;
+}
+
+body:not(.auth-page) .main-panel {
+  overflow-y: auto !important;
+  height: auto !important;
+  min-height: calc(100vh - 63px);
+}
+
+body:not(.auth-page) .content-wrapper {
+  overflow: visible !important;
+  min-height: 100% !important;
+}
+
+/* ══════════════════════════════════════════════
+   AUTH PAGES — full screen, no scroll leakage
+   ══════════════════════════════════════════════ */
+body.auth-page {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 100% !important;
+  overflow: hidden !important;
+}
+
+/* ══════════════════════════════════════════════
+   MOBILE SIDEBAR
+   ══════════════════════════════════════════════ */
+@media (max-width: 991px) {
+
+  .sidebar.sidebar-offcanvas {
+    position: fixed !important;
+    top: 63px !important;
+    left: -260px !important;
+    width: 260px !important;
+    height: calc(100vh - 63px) !important;
+    z-index: 1001 !important;
+    transition: left 0.25s ease !important;
+    overflow-y: auto !important;
+    background: #fff !important;
+    box-shadow: none;
+  }
+
+  .sidebar.sidebar-offcanvas.active {
+    left: 0 !important;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.15) !important;
+  }
+
+  /* CSS backdrop — covers page behind sidebar, not the sidebar itself */
+  body.sidebar-open::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1000;
+    pointer-events: auto;
+  }
+
+  .sidebar.sidebar-offcanvas.active,
+  .sidebar.sidebar-offcanvas.active * {
+    pointer-events: auto !important;
+  }
+
+  .navbar.default-layout {
+    z-index: 1002 !important;
+  }
+}
